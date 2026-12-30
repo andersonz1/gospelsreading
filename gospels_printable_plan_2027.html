@@ -57,23 +57,62 @@
     margin-bottom: 12px;
   }
 
-  .print-btn-bar {
-    text-align: right;
-    margin-bottom: 12px;
+  .print-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
   }
 
   .btn-print {
     background: #2563eb;
     color: white;
     border: none;
-    padding: 8px 18px;
+    padding: 8px 16px;
     border-radius: 6px;
-    font-size: 10pt;
+    font-size: 9.5pt;
     font-weight: 700;
     cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
   .btn-print:hover {
     background: #1d4ed8;
+  }
+
+  .nav-btn {
+    background: #ffffff;
+    color: #2563eb;
+    border: 1px solid #cbd5e1;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 9.5pt;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+  .nav-btn:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    text-decoration: none;
   }
 
   .week-block {
@@ -174,7 +213,7 @@
   }
 
   @media print {
-    .print-btn-bar { display: none !important; }
+    .print-controls { display: none !important; }
     body { padding: 0; background: white; font-size: 9pt; }
     .week-block { margin-bottom: 8px; page-break-inside: avoid; break-inside: avoid; }
     th, td { padding: 3px 5px; }
@@ -185,8 +224,15 @@
 </head>
 <body>
 
-<div class="print-btn-bar">
-  <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+<div class="print-controls">
+  <div>
+    <strong>📋 Gospels Reading Plan (Table View)</strong>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    <a class="nav-btn" href="./gospels_printable_calendar_2027.html">📅 Calendar View</a>
+    <a class="nav-btn" href="./index.html">📱 Interactive App</a>
+  </div>
 </div>
 
 <header class="print-header">
