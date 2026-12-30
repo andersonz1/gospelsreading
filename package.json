@@ -1,0 +1,21 @@
+{
+  "name": "gospels-2027-app",
+  "version": "1.0.0",
+  "description": "Chronological & Synoptic Gospels 2027 Audio & Reading Plan for iOS and Android",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "cap:init": "npx @capacitor/cli init \"Gospels 2027\" com.gospels2027.plan --web-dir .",
+    "cap:add:ios": "npm install @capacitor/ios && npx cap add ios",
+    "cap:add:android": "npm install @capacitor/android && npx cap add android",
+    "cap:sync": "npx cap sync",
+    "cap:open:ios": "npx cap open ios",
+    "cap:open:android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}

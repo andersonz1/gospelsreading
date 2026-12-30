@@ -1,0 +1,12 @@
+{
+  "appId": "com.gospels2027.plan",
+  "appName": "Gospels 2027",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "backgroundColor": "#2563eb"
+    }
+  }
+}

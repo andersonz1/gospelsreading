@@ -1,0 +1,24 @@
+{
+  "name": "Gospels 2027 Reading Plan",
+  "short_name": "Gospels 2027",
+  "description": "Chronological & Synoptic Gospels Reading and Audio Plan (Jan 3 – Mar 28, 2027)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

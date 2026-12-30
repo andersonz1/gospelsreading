@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#2563eb">
+
+<!-- Apple iOS PWA Meta Tags -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gospels 2027">
+<link rel="apple-touch-icon" href="./icons/icon.svg">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+
+<!-- Android / Web App Manifest -->
+<link rel="manifest" href="./manifest.json">
+
+<title>Gospels 2027 — Chronological & Synoptic Plan</title>
+
+<style>
+  :root {
+    --bg-main: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --border-hover: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-light: #eff6ff;
+    --accent-audio: #7c3aed;
+    --accent-audio-light: #f5f3ff;
+    --success: #16a34a;
+    --success-light: #f0fdf4;
+    --time-badge-bg: #f1f5f9;
+    --time-badge-color: #475569;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Header Card */
+  header {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+  }
+
+  .title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .app-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  h1 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .progress-section {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+  }
+
+  .progress-track {
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 10px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    background: linear-gradient(90deg, #2563eb, #16a34a);
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  /* Controls Bar */
+  .controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .segmented-control {
+    display: flex;
+    background: #e2e8f0;
+    padding: 3px;
+    border-radius: var(--radius-md);
+    gap: 2px;
+  }
+
+  .btn-segment {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-segment.active {
+    background: var(--card-bg);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-pill {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+  }
+  .btn-pill:hover {
+    background: #f1f5f9;
+    color: var(--text-primary);
+  }
+
+  /* Week Card */
+  .week-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .week-header {
+    background: #f8fafc;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .week-badge {
+    font-size: 11px;
+    font-weight: 600;
+    background: #e2e8f0;
+    color: var(--text-secondary);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .day-row {
+    display: grid;
+    grid-template-columns: 44px 115px 1fr auto;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+    transition: background 0.1s ease;
+  }
+
+  .day-row:last-child {
+    border-bottom: none;
+  }
+
+  .day-row.completed {
+    background-color: #fafbfc;
+  }
+
+  .day-row.completed .day-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .checkbox-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .custom-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    background-color: #fff;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .custom-checkbox:checked {
+    background-color: var(--success);
+    border-color: var(--success);
+    transform: scale(1.05);
+  }
+
+  .custom-checkbox:checked::before {
+    content: "";
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+
+  .day-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .time-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: var(--time-badge-bg);
+    color: var(--time-badge-color);
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-top: 2px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .day-info {
+    min-width: 0;
+  }
+
+  .day-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .day-refs {
+    font-size: 11.5px;
+    color: var(--primary);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .actions-cell {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .link-btn {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+
+  .btn-read {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+  }
+  .btn-read:active {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  /* Calendar View */
+  .calendar-view {
+    display: none;
+  }
+  .calendar-view.active {
+    display: block;
+  }
+
+  .month-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .month-name {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  .cal-header {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding-bottom: 4px;
+  }
+
+  .cal-day {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 7px 5px;
+    min-height: 118px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .cal-day.empty {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .cal-day.completed {
+    background: var(--success-light);
+    border-color: #bbf7d0;
+  }
+
+  .cal-day.climax {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+  }
+
+  .cal-day-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+
+  .cal-day-num {
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .cal-time {
+    font-size: 9px;
+    font-weight: 700;
+    color: #64748b;
+    background: #e2e8f0;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  .cal-day-title {
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 3px;
+  }
+
+  .cal-day-refs {
+    font-size: 9px;
+    color: var(--primary);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .cal-day-links {
+    display: flex;
+    gap: 3px;
+    margin-top: auto;
+  }
+
+  .cal-mini-link {
+    text-decoration: none;
+    font-size: 9.5px;
+    padding: 3px 4px;
+    border-radius: 4px;
+    font-weight: 600;
+    flex: 1;
+    text-align: center;
+  }
+
+  /* Install Banner (PWA / Mobile) */
+  .install-banner {
+    display: none;
+    background: #1e293b;
+    color: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .install-banner.show {
+    display: flex;
+  }
+  .install-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Mobile Tweaks */
+  @media (max-width: 640px) {
+    .day-row {
+      grid-template-columns: 32px 1fr;
+      gap: 6px;
+      padding: 10px 12px;
+    }
+    .day-date { grid-column: 2; font-size: 12px; }
+    .day-info { grid-column: 2; }
+    .actions-cell { grid-column: 2; margin-top: 4px; }
+    .calendar-grid { grid-template-columns: 1fr; }
+    .cal-header, .cal-day.empty { display: none; }
+    .cal-day { min-height: auto; margin-bottom: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- PWA Install Banner -->
+  <div class="install-banner" id="pwaBanner">
+    <div style="font-size: 13px;">📲 Install <strong>Gospels 2027</strong> on your device for offline reading &amp; audio.</div>
+    <button class="install-btn" id="pwaInstallBtn">Install App</button>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="title-row">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="App Icon" class="app-icon">
+        <div>
+          <h1>Gospels 2027 Reading Plan</h1>
+          <div class="subtitle">Chronological &amp; Synoptic (Jan 3 &ndash; Mar 28, 2027)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn-pill" href="./gospels_printable_plan_2027.html" target="_blank">📄 Table PDF</a>
+        <a class="btn-pill" href="./gospels_printable_calendar_2027.html" target="_blank">📅 Cal PDF</a>
+        <button class="btn-pill" id="resetBtn" title="Reset progress">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- Progress Tracker -->
+    <div class="progress-section">
+      <div class="progress-header">
+        <span id="progressText">0 of 85 days completed (0%)</span>
+        <span id="streakText">Easter 2027 Goal</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Controls -->
+  <div class="controls-bar">
+    <div class="segmented-control">
+      <button class="btn-segment active" id="viewListBtn" onclick="switchView('list')">📋 List</button>
+      <button class="btn-segment" id="viewCalBtn" onclick="switchView('calendar')">📅 Calendar</button>
+    </div>
+
+    <div class="segmented-control">
+      <button class="btn-segment active" id="filterAll" onclick="filterDays('all')">All</button>
+      <button class="btn-segment" id="filterPending" onclick="filterDays('pending')">Pending</button>
+      <button class="btn-segment" id="filterDone" onclick="filterDays('done')">Done</button>
+    </div>
+  </div>
+
+  <!-- Main Views -->
+  <main id="listView"></main>
+  <main id="calendarView" class="calendar-view"></main>
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(console.error);
+  });
+}
+
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById("pwaBanner").classList.add("show");
+});
+
+document.getElementById("pwaInstallBtn")?.addEventListener("click", () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      document.getElementById("pwaBanner").classList.remove("show");
+      deferredPrompt = null;
+    });
+  }
+});
+
+// Full 85-day Canonical & Synoptic Dataset with Consolidated Estimated Reading & Audio Times
+const readingPlan = [
+  {
+    week: 1, weekTitle: "The Eternal Word, Annunciations, and the Nativity",
+    days: [
+      { id: "2027-01-03", date: "Jan 03", day: "Sun", time: "4–5 min", month: "January", dayNum: 3, title: "The Word Became Flesh & Genealogies", refs: "John 1:1-18; Matt 1:1-17; Luke 3:23-38", query: "John+1:1-18,Matt+1:1-17,Luke+3:23-38" },
+      { id: "2027-01-04", date: "Jan 04", day: "Mon", time: "2–3 min", month: "January", dayNum: 4, title: "Birth of John the Baptist Foretold", refs: "Luke 1:1-25", query: "Luke+1:1-25" },
+      { id: "2027-01-05", date: "Jan 05", day: "Tue", time: "3–4 min", month: "January", dayNum: 5, title: "Birth of Jesus Foretold & Magnificat", refs: "Luke 1:26-56", query: "Luke+1:26-56" },
+      { id: "2027-01-06", date: "Jan 06", day: "Wed", time: "2–3 min", month: "January", dayNum: 6, title: "Birth of John & Zechariah's Song", refs: "Luke 1:57-80", query: "Luke+1:57-80" },
+      { id: "2027-01-07", date: "Jan 07", day: "Thu", time: "3–4 min", month: "January", dayNum: 7, title: "Birth of Jesus Christ & The Shepherds", refs: "Matt 1:18-25; Luke 2:1-20", query: "Matt+1:18-25,Luke+2:1-20" },
+      { id: "2027-01-08", date: "Jan 08", day: "Fri", time: "2–3 min", month: "January", dayNum: 8, title: "Jesus Presented in the Temple", refs: "Luke 2:21-38", query: "Luke+2:21-38" },
+      { id: "2027-01-09", date: "Jan 09", day: "Sat", time: "2–3 min", month: "January", dayNum: 9, title: "Visit of the Magi & Flight to Egypt", refs: "Matt 2:1-23; Luke 2:39-40", query: "Matt+2:1-23,Luke+2:39-40" }
+    ]
+  },
+  {
+    week: 2, weekTitle: "Childhood, John's Ministry, Baptism, and Early Ministry",
+    days: [
+      { id: "2027-01-10", date: "Jan 10", day: "Sun", time: "2 min", month: "January", dayNum: 10, title: "The Boy Jesus at Temple at Age 12", refs: "Luke 2:41-52", query: "Luke+2:41-52" },
+      { id: "2027-01-11", date: "Jan 11", day: "Mon", time: "3–4 min", month: "January", dayNum: 11, title: "John the Baptist Prepares the Way", refs: "Matt 3:1-12; Mark 1:1-8; Luke 3:1-20", query: "Matt+3:1-12,Mark+1:1-8,Luke+3:1-20" },
+      { id: "2027-01-12", date: "Jan 12", day: "Tue", time: "3 min", month: "January", dayNum: 12, title: "Baptism of Jesus & John's Testimony", refs: "Matt 3:13-17; Mark 1:9-11; Luke 3:21-22; John 1:19-34", query: "Matt+3:13-17,Mark+1:9-11,Luke+3:21-22,John+1:19-34" },
+      { id: "2027-01-13", date: "Jan 13", day: "Wed", time: "3 min", month: "January", dayNum: 13, title: "Jesus Tested in the Wilderness", refs: "Matt 4:1-11; Mark 1:12-13; Luke 4:1-13", query: "Matt+4:1-11,Mark+1:12-13,Luke+4:1-13" },
+      { id: "2027-01-14", date: "Jan 14", day: "Thu", time: "2 min", month: "January", dayNum: 14, title: "Jesus Calls His First Disciples", refs: "John 1:35-51", query: "John+1:35-51" },
+      { id: "2027-01-15", date: "Jan 15", day: "Fri", time: "3 min", month: "January", dayNum: 15, title: "Water to Wine at Cana & Temple Cleared", refs: "John 2:1-25", query: "John+2:1-25" },
+      { id: "2027-01-16", date: "Jan 16", day: "Sat", time: "4–5 min", month: "January", dayNum: 16, title: "Jesus Teaches Nicodemus (New Birth)", refs: "John 3:1-36", query: "John+3:1-36" }
+    ]
+  },
+  {
+    week: 3, weekTitle: "Ministry in Samaria and Early Galilee",
+    days: [
+      { id: "2027-01-17", date: "Jan 17", day: "Sun", time: "4–5 min", month: "January", dayNum: 17, title: "Jesus and the Samaritan Woman", refs: "John 4:1-42", query: "John+4:1-42" },
+      { id: "2027-01-18", date: "Jan 18", day: "Mon", time: "3–4 min", month: "January", dayNum: 18, title: "Official's Son & Rejection in Nazareth", refs: "John 4:43-54; Luke 4:14-30", query: "John+4:43-54,Luke+4:14-30" },
+      { id: "2027-01-19", date: "Jan 19", day: "Tue", time: "3–4 min", month: "January", dayNum: 19, title: "Calling 4 Fishermen & Great Catch", refs: "Matt 4:12-25; Mark 1:14-20; Luke 5:1-11", query: "Matt+4:12-25,Mark+1:14-20,Luke+5:1-11" },
+      { id: "2027-01-20", date: "Jan 20", day: "Wed", time: "4 min", month: "January", dayNum: 20, title: "Capernaum Healings & Deliverances", refs: "Mark 1:21-39; Matt 8:14-17; Luke 4:31-44", query: "Mark+1:21-39,Matt+8:14-17,Luke+4:31-44" },
+      { id: "2027-01-21", date: "Jan 21", day: "Thu", time: "4–5 min", month: "January", dayNum: 21, title: "Leper Healed & Paralytic Through Roof", refs: "Matt 8:1-4; 9:1-8; Mark 1:40-2:12; Luke 5:12-26", query: "Matt+8:1-4,Matt+9:1-8,Mark+1:40-2:12,Luke+5:12-26" },
+      { id: "2027-01-22", date: "Jan 22", day: "Fri", time: "3–4 min", month: "January", dayNum: 22, title: "Call of Levi (Matthew) & Fasting", refs: "Matt 9:9-17; Mark 2:13-22; Luke 5:27-39", query: "Matt+9:9-17,Mark+2:13-22,Luke+5:27-39" },
+      { id: "2027-01-23", date: "Jan 23", day: "Sat", time: "5–6 min", month: "January", dayNum: 23, title: "Pool of Bethesda & Authority of Son", refs: "John 5:1-47", query: "John+5:1-47" }
+    ]
+  },
+  {
+    week: 4, weekTitle: "Lord of the Sabbath and the Sermon on the Mount",
+    days: [
+      { id: "2027-01-24", date: "Jan 24", day: "Sun", time: "5–6 min", month: "January", dayNum: 24, title: "Lord of Sabbath & Shriveled Hand", refs: "Matt 12:1-21; Mark 2:23-3:12; Luke 6:1-11", query: "Matt+12:1-21,Mark+2:23-3:12,Luke+6:1-11" },
+      { id: "2027-01-25", date: "Jan 25", day: "Mon", time: "2–3 min", month: "January", dayNum: 25, title: "Jesus Appoints the Twelve Apostles", refs: "Matt 10:1-4; Mark 3:13-19; Luke 6:12-19", query: "Matt+10:1-4,Mark+3:13-19,Luke+6:12-19" },
+      { id: "2027-01-26", date: "Jan 26", day: "Tue", time: "6–8 min", month: "January", dayNum: 26, title: "Sermon on Mount I: Beatitudes & Law", refs: "Matt 5:1-48; Luke 6:20-36", query: "Matt+5:1-48,Luke+6:20-36" },
+      { id: "2027-01-27", date: "Jan 27", day: "Wed", time: "4–5 min", month: "January", dayNum: 27, title: "Sermon on Mount II: Lord's Prayer & Fasting", refs: "Matt 6:1-34", query: "Matt+6:1-34" },
+      { id: "2027-01-28", date: "Jan 28", day: "Thu", time: "4–5 min", month: "January", dayNum: 28, title: "Sermon on Mount III: Narrow Gate & Builders", refs: "Matt 7:1-29; Luke 6:37-49", query: "Matt+7:1-29,Luke+6:37-49" },
+      { id: "2027-01-29", date: "Jan 29", day: "Fri", time: "3–4 min", month: "January", dayNum: 29, title: "Centurion's Faith & Widow's Son Raised", refs: "Matt 8:5-13; Luke 7:1-17", query: "Matt+8:5-13,Luke+7:1-17" },
+      { id: "2027-01-30", date: "Jan 30", day: "Sat", time: "6–7 min", month: "January", dayNum: 30, title: "John's Question & Jesus Anointed", refs: "Matt 11:1-30; Luke 7:18-50", query: "Matt+11:1-30,Luke+7:18-50" }
+    ]
+  },
+  {
+    week: 5, weekTitle: "Parables of the Kingdom and Miracles of Authority",
+    days: [
+      { id: "2027-01-31", date: "Jan 31", day: "Sun", time: "5–6 min", month: "January", dayNum: 31, title: "Women Followers, Beelzebul, Family", refs: "Luke 8:1-3, 19-21; Matt 12:22-50; Mark 3:20-35", query: "Luke+8:1-3,Luke+8:19-21,Matt+12:22-50,Mark+3:20-35" },
+      { id: "2027-02-01", date: "Feb 01", day: "Mon", time: "6–7 min", month: "February", dayNum: 1, title: "Parables I: The Sower & Lamp", refs: "Matt 13:1-23; Mark 4:1-25; Luke 8:4-18", query: "Matt+13:1-23,Mark+4:1-25,Luke+8:4-18" },
+      { id: "2027-02-02", date: "Feb 02", day: "Tue", time: "4–5 min", month: "February", dayNum: 2, title: "Parables II: Weeds, Mustard Seed, Net", refs: "Matt 13:24-52; Mark 4:26-34", query: "Matt+13:24-52,Mark+4:26-34" },
+      { id: "2027-02-03", date: "Feb 03", day: "Wed", time: "6–7 min", month: "February", dayNum: 3, title: "Storm Calmed & Gerasene Restored", refs: "Matt 8:23-34; Mark 4:35-5:20; Luke 8:22-39", query: "Matt+8:23-34,Mark+4:35-5:20,Luke+8:22-39" },
+      { id: "2027-02-04", date: "Feb 04", day: "Thu", time: "5–6 min", month: "February", dayNum: 4, title: "Jairus' Daughter & Bleeding Woman", refs: "Matt 9:18-26; Mark 5:21-43; Luke 8:40-56", query: "Matt+9:18-26,Mark+5:21-43,Luke+8:40-56" },
+      { id: "2027-02-05", date: "Feb 05", day: "Fri", time: "3 min", month: "February", dayNum: 5, title: "Blind & Mute Healed; Nazareth Rejection", refs: "Matt 9:27-38; 13:53-58; Mark 6:1-6", query: "Matt+9:27-38,Matt+13:53-58,Mark+6:1-6" },
+      { id: "2027-02-06", date: "Feb 06", day: "Sat", time: "8–10 min", month: "February", dayNum: 6, title: "Twelve Sent Out & John Beheaded", refs: "Matt 10:5-42; 14:1-12; Mark 6:7-29; Luke 9:1-9", query: "Matt+10:5-42,Matt+14:1-12,Mark+6:7-29,Luke+9:1-9" }
+    ]
+  },
+  {
+    week: 6, weekTitle: "The Bread of Life, Peter's Confession, and Transfiguration",
+    days: [
+      { id: "2027-02-07", date: "Feb 07", day: "Sun", time: "8–10 min", month: "February", dayNum: 7, title: "Feed 5,000 & Walk on Water", refs: "Matt 14:13-36; Mark 6:30-56; Luke 9:10-17; John 6:1-21", query: "Matt+14:13-36,Mark+6:30-56,Luke+9:10-17,John+6:1-21" },
+      { id: "2027-02-08", date: "Feb 08", day: "Mon", time: "5–6 min", month: "February", dayNum: 8, title: "The Bread of Life & Peter's Confession", refs: "John 6:22-71", query: "John+6:22-71" },
+      { id: "2027-02-09", date: "Feb 09", day: "Tue", time: "4–5 min", month: "February", dayNum: 9, title: "Traditions of Elders & What Defiles", refs: "Matt 15:1-20; Mark 7:1-23", query: "Matt+15:1-20,Mark+7:1-23" },
+      { id: "2027-02-10", date: "Feb 10", day: "Wed", time: "3 min", month: "February", dayNum: 10, title: "Canaanite Woman & Deaf Man Healed", refs: "Matt 15:21-31; Mark 7:24-37", query: "Matt+15:21-31,Mark+7:24-37" },
+      { id: "2027-02-11", date: "Feb 11", day: "Thu", time: "5–6 min", month: "February", dayNum: 11, title: "Feed 4,000 & Blind Man at Bethsaida", refs: "Matt 15:32-16:12; Mark 8:1-26", query: "Matt+15:32-16:12,Mark+8:1-26" },
+      { id: "2027-02-12", date: "Feb 12", day: "Fri", time: "4–5 min", month: "February", dayNum: 12, title: "Peter's Declaration & Death Predicted", refs: "Matt 16:13-28; Mark 8:27-9:1; Luke 9:18-27", query: "Matt+16:13-28,Mark+8:27-9:1,Luke+9:18-27" },
+      { id: "2027-02-13", date: "Feb 13", day: "Sat", time: "7–9 min", month: "February", dayNum: 13, title: "The Transfiguration & Boy Delivered", refs: "Matt 17:1-23; Mark 9:2-32; Luke 9:28-45", query: "Matt+17:1-23,Mark+9:2-32,Luke+9:28-45" }
+    ]
+  },
+  {
+    week: 7, weekTitle: "Kingdom Community and the Feast of Tabernacles",
+    days: [
+      { id: "2027-02-14", date: "Feb 14", day: "Sun", time: "4–5 min", month: "February", dayNum: 14, title: "Temple Tax & Greatest in Kingdom", refs: "Matt 17:24-18:14; Mark 9:33-50; Luke 9:46-50", query: "Matt+17:24-18:14,Mark+9:33-50,Luke+9:46-50" },
+      { id: "2027-02-15", date: "Feb 15", day: "Mon", time: "3 min", month: "February", dayNum: 15, title: "Forgiveness & The Unmerciful Servant", refs: "Matt 18:15-35", query: "Matt+18:15-35" },
+      { id: "2027-02-16", date: "Feb 16", day: "Tue", time: "5–6 min", month: "February", dayNum: 16, title: "Tabernacles & Rivers of Living Water", refs: "John 7:1-52", query: "John+7:1-52" },
+      { id: "2027-02-17", date: "Feb 17", day: "Wed", time: "3–4 min", month: "February", dayNum: 17, title: "Adulteress & Light of the World", refs: "John 7:53-8:30", query: "John+7:53-8:30" },
+      { id: "2027-02-18", date: "Feb 18", day: "Thu", time: "3–4 min", month: "February", dayNum: 18, title: "Truth Sets Free & 'Before Abraham, I Am'", refs: "John 8:31-59", query: "John+8:31-59" },
+      { id: "2027-02-19", date: "Feb 19", day: "Fri", time: "4–5 min", month: "February", dayNum: 19, title: "Jesus Heals a Man Born Blind", refs: "John 9:1-41", query: "John+9:1-41" },
+      { id: "2027-02-20", date: "Feb 20", day: "Sat", time: "4–5 min", month: "February", dayNum: 20, title: "The Good Shepherd & Dedication Feast", refs: "John 10:1-42", query: "John+10:1-42" }
+    ]
+  },
+  {
+    week: 8, weekTitle: "The Journey Toward Jerusalem (Luke's Travelogue)",
+    days: [
+      { id: "2027-02-21", date: "Feb 21", day: "Sun", time: "4–5 min", month: "February", dayNum: 21, title: "Cost to Follow & 72 Sent Out", refs: "Luke 9:51-62; Matt 8:18-22; Luke 10:1-24", query: "Luke+9:51-62,Matt+8:18-22,Luke+10:1-24" },
+      { id: "2027-02-22", date: "Feb 22", day: "Mon", time: "2–3 min", month: "February", dayNum: 22, title: "Good Samaritan & Martha and Mary", refs: "Luke 10:25-42", query: "Luke+10:25-42" },
+      { id: "2027-02-23", date: "Feb 23", day: "Tue", time: "4–5 min", month: "February", dayNum: 23, title: "Teaching on Prayer & Lamp of Body", refs: "Luke 11:1-36", query: "Luke+11:1-36" },
+      { id: "2027-02-24", date: "Feb 24", day: "Wed", time: "4–5 min", month: "February", dayNum: 24, title: "Woes on Pharisees & Rich Fool", refs: "Luke 11:37-12:21", query: "Luke+11:37-12:21" },
+      { id: "2027-02-25", date: "Feb 25", day: "Thu", time: "4–5 min", month: "February", dayNum: 25, title: "Do Not Worry & Watchfulness", refs: "Luke 12:22-59", query: "Luke+12:22-59" },
+      { id: "2027-02-26", date: "Feb 26", day: "Fri", time: "2–3 min", month: "February", dayNum: 26, title: "Repent or Perish & Crippled Woman", refs: "Luke 13:1-21", query: "Luke+13:1-21" },
+      { id: "2027-02-27", date: "Feb 27", day: "Sat", time: "4–5 min", month: "February", dayNum: 27, title: "Narrow Door & Great Banquet", refs: "Luke 13:22-35; 14:1-24", query: "Luke+13:22-35,Luke+14:1-24" }
+    ]
+  },
+  {
+    week: 9, weekTitle: "Parables of Grace and the Raising of Lazarus",
+    days: [
+      { id: "2027-02-28", date: "Feb 28", day: "Sun", time: "4–5 min", month: "February", dayNum: 28, title: "Cost of Discipleship & Lost Parables", refs: "Luke 14:25-35; 15:1-32", query: "Luke+14:25-35,Luke+15:1-32" },
+      { id: "2027-03-01", date: "Mar 01", day: "Mon", time: "3–4 min", month: "March", dayNum: 1, title: "Shrewd Manager & Rich Man and Lazarus", refs: "Luke 16:1-31", query: "Luke+16:1-31" },
+      { id: "2027-03-02", date: "Mar 02", day: "Tue", time: "2–3 min", month: "March", dayNum: 2, title: "Faith, Duty, and Ten Lepers Healed", refs: "Luke 17:1-19", query: "Luke+17:1-19" },
+      { id: "2027-03-03", date: "Mar 03", day: "Wed", time: "3–4 min", month: "March", dayNum: 3, title: "Coming Kingdom & Prayer Parables", refs: "Luke 17:20-18:14", query: "Luke+17:20-18:14" },
+      { id: "2027-03-04", date: "Mar 04", day: "Thu", time: "4–5 min", month: "March", dayNum: 4, title: "The Death and Raising of Lazarus", refs: "John 11:1-44", query: "John+11:1-44" },
+      { id: "2027-03-05", date: "Mar 05", day: "Fri", time: "2 min", month: "March", dayNum: 5, title: "Plot to Kill Jesus & Ephraim", refs: "John 11:45-57", query: "John+11:45-57" },
+      { id: "2027-03-06", date: "Mar 06", day: "Sat", time: "3–4 min", month: "March", dayNum: 6, title: "Divorce & Little Children Blessed", refs: "Matt 19:1-15; Mark 10:1-16; Luke 18:15-17", query: "Matt+19:1-15,Mark+10:1-16,Luke+18:15-17" }
+    ]
+  },
+  {
+    week: 10, weekTitle: "Approaching Jerusalem via Jericho and Bethany",
+    days: [
+      { id: "2027-03-07", date: "Mar 07", day: "Sun", time: "4–5 min", month: "March", dayNum: 7, title: "The Rich Young Ruler & Kingdom", refs: "Matt 19:16-30; Mark 10:17-31; Luke 18:18-30", query: "Matt+19:16-30,Mark+10:17-31,Luke+18:18-30" },
+      { id: "2027-03-08", date: "Mar 08", day: "Mon", time: "3–4 min", month: "March", dayNum: 8, title: "Workers in Vineyard & 3rd Prediction", refs: "Matt 20:1-19; Mark 10:32-34; Luke 18:31-34", query: "Matt+20:1-19,Mark+10:32-34,Luke+18:31-34" },
+      { id: "2027-03-09", date: "Mar 09", day: "Tue", time: "2–3 min", month: "March", dayNum: 9, title: "James and John: Servant Leadership", refs: "Matt 20:20-28; Mark 10:35-45", query: "Matt+20:20-28,Mark+10:35-45" },
+      { id: "2027-03-10", date: "Mar 10", day: "Wed", time: "2–3 min", month: "March", dayNum: 10, title: "Blind Bartimaeus Healed in Jericho", refs: "Matt 20:29-34; Mark 10:46-52; Luke 18:35-43", query: "Matt+20:29-34,Mark+10:46-52,Luke+18:35-43" },
+      { id: "2027-03-11", date: "Mar 11", day: "Thu", time: "3–4 min", month: "March", dayNum: 11, title: "Zacchaeus & Parable of Ten Minas", refs: "Luke 19:1-27", query: "Luke+19:1-27" },
+      { id: "2027-03-12", date: "Mar 12", day: "Fri", time: "3 min", month: "March", dayNum: 12, title: "Arrival at Bethany & Mary Anoints Jesus", refs: "Matt 26:6-13; Mark 14:3-9; John 12:1-11", query: "Matt+26:6-13,Mark+14:3-9,John+12:1-11" },
+      { id: "2027-03-13", date: "Mar 13", day: "Sat", time: "3–4 min", month: "March", dayNum: 13, title: "Greeks Seek Jesus & Unbelief", refs: "John 12:20-50", query: "John+12:20-50" }
+    ]
+  },
+  {
+    week: 11, weekTitle: "Temple Confrontations and the Olivet Discourse",
+    days: [
+      { id: "2027-03-14", date: "Mar 14", day: "Sun", time: "4–5 min", month: "March", dayNum: 14, title: "Fig Tree Cursed & Authority Questioned", refs: "Matt 21:18-27; Mark 11:12-33; Luke 20:1-8", query: "Matt+21:18-27,Mark+11:12-33,Luke+20:1-8" },
+      { id: "2027-03-15", date: "Mar 15", day: "Mon", time: "5–6 min", month: "March", dayNum: 15, title: "Parables: Two Sons, Tenants, Wedding", refs: "Matt 21:28-22:14; Mark 12:1-12; Luke 20:9-19", query: "Matt+21:28-22:14,Mark+12:1-12,Luke+20:9-19" },
+      { id: "2027-03-16", date: "Mar 16", day: "Tue", time: "8–10 min", month: "March", dayNum: 16, title: "Taxes, Resurrection & Greatest Command", refs: "Matt 22:15-46; Mark 12:13-37; Luke 20:20-44", query: "Matt+22:15-46,Mark+12:13-37,Luke+20:20-44" },
+      { id: "2027-03-17", date: "Mar 17", day: "Wed", time: "5–6 min", month: "March", dayNum: 17, title: "Seven Woes on Pharisees & Widow's Mite", refs: "Matt 23:1-39; Mark 12:38-44; Luke 20:45-21:4", query: "Matt+23:1-39,Mark+12:38-44,Luke+20:45-21:4" },
+      { id: "2027-03-18", date: "Mar 18", day: "Thu", time: "11–14 min", month: "March", dayNum: 18, title: "Olivet I: Signs of End & Tribulation", refs: "Matt 24:1-44; Mark 13:1-37; Luke 21:5-38", query: "Matt+24:1-44,Mark+13:1-37,Luke+21:5-38" },
+      { id: "2027-03-19", date: "Mar 19", day: "Fri", time: "5–6 min", month: "March", dayNum: 19, title: "Olivet II: Ten Virgins, Talents, Sheep", refs: "Matt 24:45-25:46", query: "Matt+24:45-25:46" },
+      { id: "2027-03-20", date: "Mar 20", day: "Sat", time: "3–4 min", month: "March", dayNum: 20, title: "Judas Agrees to Betray & Passover Prep", refs: "Matt 26:1-5, 14-19; Mark 14:1-2, 10-16; Luke 22:1-13", query: "Matt+26:1-5,Matt+26:14-19,Mark+14:1-2,Mark+14:10-16,Luke+22:1-13" }
+    ]
+  },
+  {
+    week: 12, weekTitle: "Holy Week and the Passion of Christ",
+    days: [
+      { id: "2027-03-21", date: "Mar 21", day: "Sun", time: "5–6 min", month: "March", dayNum: 21, title: "Palm Sunday: Triumphal Entry", refs: "Matt 21:1-11; Mark 11:1-11; Luke 19:28-44; John 12:12-19", query: "Matt+21:1-11,Mark+11:1-11,Luke+19:28-44,John+12:12-19" },
+      { id: "2027-03-22", date: "Mar 22", day: "Mon", time: "2 min", month: "March", dayNum: 22, title: "Holy Monday: Temple Cleansing", refs: "Matt 21:12-17; Mark 11:15-19; Luke 19:45-48", query: "Matt+21:12-17,Mark+11:15-19,Luke+19:45-48" },
+      { id: "2027-03-23", date: "Mar 23", day: "Tue", time: "13–16 min", month: "March", dayNum: 23, title: "Holy Tuesday: Foot Washing & Farewell", refs: "John 13:1-38; John 14:1-16:33", query: "John+13:1-38,John+14:1-16:33" },
+      { id: "2027-03-24", date: "Mar 24", day: "Wed", time: "3 min", month: "March", dayNum: 24, title: "Holy Wednesday: High Priestly Prayer", refs: "John 17:1-26", query: "John+17:1-26" },
+      { id: "2027-03-25", date: "Mar 25", day: "Thu", time: "12–15 min", month: "March", dayNum: 25, title: "Maundy Thursday: Last Supper & Arrest", refs: "Matt 26:20-56; Mark 14:17-52; Luke 22:14-53; John 18:1-12", query: "Matt+26:20-56,Mark+14:17-52,Luke+22:14-53,John+18:1-12" },
+      { id: "2027-03-26", date: "Mar 26", day: "Fri", time: "25–30 min", month: "March", dayNum: 26, title: "Good Friday: Trials & Crucifixion", refs: "Matt 26:57-27:56; Mark 14:53-15:41; Luke 22:54-23:49; John 18:13-19:37", query: "Matt+26:57-27:56,Mark+14:53-15:41,Luke+22:54-23:49,John+18:13-19:37" },
+      { id: "2027-03-27", date: "Mar 27", day: "Sat", time: "3–4 min", month: "March", dayNum: 27, title: "Holy Saturday: Burial & Tomb Guard", refs: "Matt 27:57-66; Mark 15:42-47; Luke 23:50-56; John 19:38-42", query: "Matt+27:57-66,Mark+15:42-47,Luke+23:50-56,John+19:38-42" },
+      { id: "2027-03-28", date: "Mar 28", day: "Sun", time: "14–17 min", month: "March", dayNum: 28, title: "Easter Sunday: The Resurrection & Commission", refs: "Matt 28:1-20; Mark 16:1-20; Luke 24:1-53; John 20:1-21:25", query: "Matt+28:1-20,Mark+16:1-20,Luke+24:1-53,John+20:1-21:25", isClimax: true }
+    ]
+  }
+];
+
+const STORAGE_KEY = "gospels_reading_plan_2027_state";
+let checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+let currentFilter = "all";
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
+  updateProgress();
+}
+
+function toggleDay(id) {
+  if (navigator.vibrate) {
+    navigator.vibrate(25);
+  }
+  checkedState[id] = !checkedState[id];
+  saveState();
+  renderList();
+  renderCalendar();
+}
+
+function updateProgress() {
+  const totalDays = 85;
+  const completed = Object.values(checkedState).filter(Boolean).length;
+  const percent = Math.round((completed / totalDays) * 100);
+
+  document.getElementById("progressBar").style.width = percent + "%";
+  document.getElementById("progressText").textContent = `${completed} of ${totalDays} days completed (${percent}%)`;
+}
+
+function getReadUrl(query) {
+  return `https://www.biblegateway.com/passage/?search=${query}&version=NIV`;
+}
+
+function renderList() {
+  const container = document.getElementById("listView");
+  container.innerHTML = "";
+
+  readingPlan.forEach(week => {
+    const filteredDays = week.days.filter(d => {
+      const isDone = !!checkedState[d.id];
+      if (currentFilter === "done") return isDone;
+      if (currentFilter === "pending") return !isDone;
+      return true;
+    });
+
+    if (filteredDays.length === 0) return;
+
+    const weekCard = document.createElement("div");
+    weekCard.className = "week-card";
+
+    const doneCount = week.days.filter(d => checkedState[d.id]).length;
+    weekCard.innerHTML = `
+      <div class="week-header">
+        <span>Week ${week.week}: ${week.weekTitle}</span>
+        <span class="week-badge">${doneCount}/${week.days.length} Done</span>
+      </div>
+    `;
+
+    filteredDays.forEach(d => {
+      const isDone = !!checkedState[d.id];
+      const row = document.createElement("div");
+      row.className = `day-row ${isDone ? "completed" : ""}`;
+
+      row.innerHTML = `
+        <div class="checkbox-wrapper">
+          <input type="checkbox" class="custom-checkbox" id="chk-${d.id}" ${isDone ? "checked" : ""} onchange="toggleDay('${d.id}')">
+        </div>
+        <div class="day-date">
+          ${d.date} (${d.day})
+          <span class="time-badge">⏱️ ${d.time}</span>
+        </div>
+        <div class="day-info">
+          <div class="day-title">${d.title}</div>
+          <div class="day-refs">${d.refs}</div>
+        </div>
+        <div class="actions-cell">
+          <a class="link-btn btn-read" href="${getReadUrl(d.query)}" target="_blank" rel="noopener">📖 Read</a>
+        </div>
+      `;
+      weekCard.appendChild(row);
+    });
+
+    container.appendChild(weekCard);
+  });
+}
+
+function renderCalendar() {
+  const calContainer = document.getElementById("calendarView");
+  calContainer.innerHTML = "";
+
+  const months = [
+    { name: "January 2027", startPad: 5, totalDays: 31, monthKey: "January" },
+    { name: "February 2027", startPad: 1, totalDays: 28, monthKey: "February" },
+    { name: "March 2027", startPad: 1, totalDays: 31, monthKey: "March" }
+  ];
+
+  months.forEach(m => {
+    const monthCard = document.createElement("div");
+    monthCard.className = "month-card";
+
+    let gridHtml = `
+      <div class="month-name">${m.name}</div>
+      <div class="calendar-grid">
+        <div class="cal-header">Sun</div>
+        <div class="cal-header">Mon</div>
+        <div class="cal-header">Tue</div>
+        <div class="cal-header">Wed</div>
+        <div class="cal-header">Thu</div>
+        <div class="cal-header">Fri</div>
+        <div class="cal-header">Sat</div>
+    `;
+
+    for (let i = 0; i < m.startPad; i++) {
+      gridHtml += `<div class="cal-day empty"></div>`;
+    }
+
+    for (let d = 1; d <= m.totalDays; d++) {
+      let dayData = null;
+      for (const w of readingPlan) {
+        for (const item of w.days) {
+          if (item.month === m.monthKey && item.dayNum === d) {
+            dayData = item;
+            break;
+          }
+        }
+        if (dayData) break;
+      }
+
+      if (dayData) {
+        const isDone = !!checkedState[dayData.id];
+        const isClimax = dayData.isClimax;
+        gridHtml += `
+          <div class="cal-day ${isDone ? "completed" : ""} ${isClimax ? "climax" : ""}">
+            <div class="cal-day-top">
+              <span class="cal-day-num">${d}</span>
+              <span class="cal-time">${dayData.time}</span>
+              <input type="checkbox" class="custom-checkbox" ${isDone ? "checked" : ""} onchange="toggleDay('${dayData.id}')">
+            </div>
+            <div class="cal-day-title">${dayData.title}</div>
+            <div class="cal-day-refs">${dayData.refs}</div>
+            <div class="cal-day-links">
+              <a class="cal-mini-link btn-read" href="${getReadUrl(dayData.query)}" target="_blank" rel="noopener">📖 Read</a>
+            </div>
+          </div>
+        `;
+      } else {
+        gridHtml += `
+          <div class="cal-day empty">
+            <div class="cal-day-top"><span class="cal-day-num" style="color:#cbd5e1;">${d}</span></div>
+          </div>
+        `;
+      }
+    }
+
+    gridHtml += `</div>`;
+    monthCard.innerHTML = gridHtml;
+    calContainer.appendChild(monthCard);
+  });
+}
+
+function switchView(view) {
+  const listEl = document.getElementById("listView");
+  const calEl = document.getElementById("calendarView");
+  const listBtn = document.getElementById("viewListBtn");
+  const calBtn = document.getElementById("viewCalBtn");
+
+  if (view === "list") {
+    listEl.style.display = "block";
+    calEl.classList.remove("active");
+    listBtn.classList.add("active");
+    calBtn.classList.remove("active");
+  } else {
+    listEl.style.display = "none";
+    calEl.classList.add("active");
+    calBtn.classList.add("active");
+    listBtn.classList.remove("active");
+  }
+}
+
+function filterDays(filter) {
+  currentFilter = filter;
+  document.getElementById("filterAll").classList.toggle("active", filter === "all");
+  document.getElementById("filterPending").classList.toggle("active", filter === "pending");
+  document.getElementById("filterDone").classList.toggle("active", filter === "done");
+  renderList();
+}
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("Reset all checked progress?")) {
+    checkedState = {};
+    saveState();
+    renderList();
+    renderCalendar();
+  }
+});
+
+updateProgress();
+renderList();
+renderCalendar();
+</script>
+</body>
+</html>

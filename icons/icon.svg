@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1e40af" />
+    </linearGradient>
+  </defs>
+  <!-- Background with rounded corners -->
+  <rect width="512" height="512" rx="112" fill="url(#grad)" />
+  <!-- Open Bible Symbol -->
+  <g fill="#ffffff" transform="translate(96, 120) scale(0.625)">
+    <path d="M256 160c16-63 67-112 128-112 71 0 128 57 128 128v240c0 9-7 16-16 16-53 0-99 35-112 80-2 7-8 12-16 12H384c-9 0-16-7-16-16V160zm-64 0c-16-63-67-112-128-112C-7 48-64 105-64 176v240c0 9 7 16 16 16 53 0 99 35 112 80 2 7 8 12 16 12h-16c9 0 16-7 16-16V160z" fill-opacity="0.2"/>
+    <path d="M240 96c-48-35-110-48-176-48C28 48 0 76 0 112v288c0 18 14 32 32 32 58 0 114 14 160 42 15 9 33-2 33-20V114c0-7-6-13-13-18zm32 0c48-35 110-48 176-48 36 0 64 28 64 64v288c0 18-14 32-32 32-58 0-114 14-160 42-15 9-33-2-33-20V114c0-7 6-13 13-18z"/>
+    <!-- Gold / Yellow Cross Accent -->
+    <path d="M256 160v160M216 200h80" stroke="#fbbf24" stroke-width="28" stroke-linecap="round"/>
+  </g>
+</svg>

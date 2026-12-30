@@ -1,0 +1,669 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2027 Gospels Reading Calendar (NIV)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #ffffff;
+    color: #1f2328;
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 24px 16px;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  header {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1f2328;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    color: #57606a;
+    font-size: 13px;
+  }
+  .month-section {
+    margin-bottom: 28px;
+    page-break-inside: avoid;
+  }
+  .month-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2328;
+    margin-bottom: 8px;
+    padding-left: 2px;
+  }
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-top: 1px solid #e5e7eb;
+    border-left: 1px solid #e5e7eb;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .day-header {
+    background-color: #f7f8fa;
+    color: #57606a;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 6px 2px;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .day-cell {
+    min-height: 94px;
+    padding: 6px 5px;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .day-cell.empty {
+    background: #fcfcfd;
+  }
+  .day-cell.climax {
+    background: #f0f7ff;
+    border-color: #c8e1ff;
+  }
+  .day-num-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .day-num {
+    font-weight: 700;
+    font-size: 12px;
+    color: #1f2328;
+  }
+  .checkbox {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #d0d7de;
+    border-radius: 2px;
+  }
+  .day-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #1f2328;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  .day-refs {
+    font-size: 10px;
+    color: #3b82d4;
+    line-height: 1.25;
+    font-weight: 500;
+  }
+  footer {
+    margin-top: 36px;
+    padding-top: 14px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 12px;
+    color: #57606a;
+  }
+  @media print {
+    body { padding: 0; font-size: 11px; }
+    .container { max-width: 100%; }
+    .month-section { page-break-inside: avoid; margin-bottom: 20px; }
+    .day-cell { min-height: 80px; padding: 4px 4px; }
+    .day-title { font-size: 10px; }
+    .day-refs { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>2027 Gospels Reading Calendar (NIV)</h1>
+    <div class="subtitle">Chronological &amp; Synoptic Plan • Jan 3, 2027 – Mar 28, 2027 (Easter) • 85 Days</div>
+  </header>
+
+  
+  <section class="month-section">
+    <div class="month-title">January 2027</div>
+    <div class="calendar-grid">
+      <div class="day-header">Sun</div>
+      <div class="day-header">Mon</div>
+      <div class="day-header">Tue</div>
+      <div class="day-header">Wed</div>
+      <div class="day-header">Thu</div>
+      <div class="day-header">Fri</div>
+      <div class="day-header">Sat</div>
+
+      
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"><div class="day-num">1</div></div>
+      <div class="day-cell empty"><div class="day-num">2</div></div>
+
+      
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">3</span><span class="checkbox"></span></div>
+        <div class="day-title">Word &amp; Genealogies</div>
+        <div class="day-refs">Jn 1:1-18; Mt 1:1-17; Lk 3:23-38</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">4</span><span class="checkbox"></span></div>
+        <div class="day-title">Birth of John Foretold</div>
+        <div class="day-refs">Lk 1:1-25</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">5</span><span class="checkbox"></span></div>
+        <div class="day-title">Jesus Foretold &amp; Magnificat</div>
+        <div class="day-refs">Lk 1:26-56</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">6</span><span class="checkbox"></span></div>
+        <div class="day-title">Birth of John &amp; Song</div>
+        <div class="day-refs">Lk 1:57-80</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">7</span><span class="checkbox"></span></div>
+        <div class="day-title">Birth of Jesus</div>
+        <div class="day-refs">Mt 1:18-25; Lk 2:1-20</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">8</span><span class="checkbox"></span></div>
+        <div class="day-title">Temple Presentation</div>
+        <div class="day-refs">Lk 2:21-38</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">9</span><span class="checkbox"></span></div>
+        <div class="day-title">Magi &amp; Egypt</div>
+        <div class="day-refs">Mt 2:1-23; Lk 2:39-40</div>
+      </div>
+
+      
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">10</span><span class="checkbox"></span></div>
+        <div class="day-title">Jesus at Age 12</div>
+        <div class="day-refs">Lk 2:41-52</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">11</span><span class="checkbox"></span></div>
+        <div class="day-title">John Prepares Way</div>
+        <div class="day-refs">Mt 3:1-12; Mk 1:1-8; Lk 3:1-20</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">12</span><span class="checkbox"></span></div>
+        <div class="day-title">Baptism of Jesus</div>
+        <div class="day-refs">Mt 3:13-17; Mk 1:9-11; Lk 3:21-22; Jn 1:19-34</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">13</span><span class="checkbox"></span></div>
+        <div class="day-title">Wilderness Temptation</div>
+        <div class="day-refs">Mt 4:1-11; Mk 1:12-13; Lk 4:1-13</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">14</span><span class="checkbox"></span></div>
+        <div class="day-title">First Disciples</div>
+        <div class="day-refs">Jn 1:35-51</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">15</span><span class="checkbox"></span></div>
+        <div class="day-title">Water to Wine &amp; Temple</div>
+        <div class="day-refs">Jn 2:1-25</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">16</span><span class="checkbox"></span></div>
+        <div class="day-title">Nicodemus</div>
+        <div class="day-refs">Jn 3:1-36</div>
+      </div>
+
+      
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">17</span><span class="checkbox"></span></div>
+        <div class="day-title">Samaritan Woman</div>
+        <div class="day-refs">Jn 4:1-42</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">18</span><span class="checkbox"></span></div>
+        <div class="day-title">Official's Son &amp; Nazareth</div>
+        <div class="day-refs">Jn 4:43-54; Lk 4:14-30</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">19</span><span class="checkbox"></span></div>
+        <div class="day-title">4 Fishermen &amp; Big Catch</div>
+        <div class="day-refs">Mt 4:12-25; Mk 1:14-20; Lk 5:1-11</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">20</span><span class="checkbox"></span></div>
+        <div class="day-title">Capernaum Healings</div>
+        <div class="day-refs">Mk 1:21-39; Mt 8:14-17; Lk 4:31-44</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">21</span><span class="checkbox"></span></div>
+        <div class="day-title">Leper &amp; Paralytic</div>
+        <div class="day-refs">Mt 8:1-4; 9:1-8; Mk 1:40-2:12; Lk 5:12-26</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">22</span><span class="checkbox"></span></div>
+        <div class="day-title">Levi Called &amp; Fasting</div>
+        <div class="day-refs">Mt 9:9-17; Mk 2:13-22; Lk 5:27-39</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">23</span><span class="checkbox"></span></div>
+        <div class="day-title">Pool of Bethesda</div>
+        <div class="day-refs">Jn 5:1-47</div>
+      </div>
+
+      
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">24</span><span class="checkbox"></span></div>
+        <div class="day-title">Lord of Sabbath</div>
+        <div class="day-refs">Mt 12:1-21; Mk 2:23-3:12; Lk 6:1-11</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">25</span><span class="checkbox"></span></div>
+        <div class="day-title">Twelve Apostles</div>
+        <div class="day-refs">Mt 10:1-4; Mk 3:13-19; Lk 6:12-19</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">26</span><span class="checkbox"></span></div>
+        <div class="day-title">Sermon on Mount I</div>
+        <div class="day-refs">Mt 5:1-48; Lk 6:20-36</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">27</span><span class="checkbox"></span></div>
+        <div class="day-title">Sermon on Mount II</div>
+        <div class="day-refs">Mt 6:1-34</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">28</span><span class="checkbox"></span></div>
+        <div class="day-title">Sermon on Mount III</div>
+        <div class="day-refs">Mt 7:1-29; Lk 6:37-49</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">29</span><span class="checkbox"></span></div>
+        <div class="day-title">Centurion &amp; Widow's Son</div>
+        <div class="day-refs">Mt 8:5-13; Lk 7:1-17</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">30</span><span class="checkbox"></span></div>
+        <div class="day-title">John &amp; Anointing</div>
+        <div class="day-refs">Mt 11:1-30; Lk 7:18-50</div>
+      </div>
+
+      
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">31</span><span class="checkbox"></span></div>
+        <div class="day-title">Women &amp; Jesus' Family</div>
+        <div class="day-refs">Lk 8:1-3, 19-21; Mt 12:22-50; Mk 3:20-35</div>
+      </div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+    </div>
+  </section>
+
+  
+  <section class="month-section">
+    <div class="month-title">February 2027</div>
+    <div class="calendar-grid">
+      <div class="day-header">Sun</div>
+      <div class="day-header">Mon</div>
+      <div class="day-header">Tue</div>
+      <div class="day-header">Wed</div>
+      <div class="day-header">Thu</div>
+      <div class="day-header">Fri</div>
+      <div class="day-header">Sat</div>
+
+      
+      <div class="day-cell empty"></div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">1</span><span class="checkbox"></span></div>
+        <div class="day-title">Parables I: Sower</div>
+        <div class="day-refs">Mt 13:1-23; Mk 4:1-25; Lk 8:4-18</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">2</span><span class="checkbox"></span></div>
+        <div class="day-title">Parables II: Weeds, Net</div>
+        <div class="day-refs">Mt 13:24-52; Mk 4:26-34</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">3</span><span class="checkbox"></span></div>
+        <div class="day-title">Storm &amp; Gerasene</div>
+        <div class="day-refs">Mt 8:23-34; Mk 4:35-5:20; Lk 8:22-39</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">4</span><span class="checkbox"></span></div>
+        <div class="day-title">Jairus' Daughter</div>
+        <div class="day-refs">Mt 9:18-26; Mk 5:21-43; Lk 8:40-56</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">5</span><span class="checkbox"></span></div>
+        <div class="day-title">Blind &amp; Nazareth</div>
+        <div class="day-refs">Mt 9:27-38; 13:53-58; Mk 6:1-6</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">6</span><span class="checkbox"></span></div>
+        <div class="day-title">Twelve Sent &amp; John</div>
+        <div class="day-refs">Mt 10:5-42; 14:1-12; Mk 6:7-29; Lk 9:1-9</div>
+      </div>
+
+      
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">7</span><span class="checkbox"></span></div>
+        <div class="day-title">Feed 5,000 &amp; Water</div>
+        <div class="day-refs">Mt 14:13-36; Mk 6:30-56; Lk 9:10-17; Jn 6:1-21</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">8</span><span class="checkbox"></span></div>
+        <div class="day-title">Bread of Life</div>
+        <div class="day-refs">Jn 6:22-71</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">9</span><span class="checkbox"></span></div>
+        <div class="day-title">Traditions &amp; Defilement</div>
+        <div class="day-refs">Mt 15:1-20; Mk 7:1-23</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">10</span><span class="checkbox"></span></div>
+        <div class="day-title">Canaanite &amp; Deaf Man</div>
+        <div class="day-refs">Mt 15:21-31; Mk 7:24-37</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">11</span><span class="checkbox"></span></div>
+        <div class="day-title">Feed 4,000 &amp; Blind Man</div>
+        <div class="day-refs">Mt 15:32-16:12; Mk 8:1-26</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">12</span><span class="checkbox"></span></div>
+        <div class="day-title">Peter's Confession</div>
+        <div class="day-refs">Mt 16:13-28; Mk 8:27-9:1; Lk 9:18-27</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">13</span><span class="checkbox"></span></div>
+        <div class="day-title">Transfiguration</div>
+        <div class="day-refs">Mt 17:1-23; Mk 9:2-32; Lk 9:28-45</div>
+      </div>
+
+      
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">14</span><span class="checkbox"></span></div>
+        <div class="day-title">Temple Tax &amp; Greatest</div>
+        <div class="day-refs">Mt 17:24-18:14; Mk 9:33-50; Lk 9:46-50</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">15</span><span class="checkbox"></span></div>
+        <div class="day-title">Unmerciful Servant</div>
+        <div class="day-refs">Mt 18:15-35</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">16</span><span class="checkbox"></span></div>
+        <div class="day-title">Tabernacles &amp; Water</div>
+        <div class="day-refs">Jn 7:1-52</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">17</span><span class="checkbox"></span></div>
+        <div class="day-title">Light of the World</div>
+        <div class="day-refs">Jn 7:53-8:30</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">18</span><span class="checkbox"></span></div>
+        <div class="day-title">"Before Abraham, I Am"</div>
+        <div class="day-refs">Jn 8:31-59</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">19</span><span class="checkbox"></span></div>
+        <div class="day-title">Man Born Blind</div>
+        <div class="day-refs">Jn 9:1-41</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">20</span><span class="checkbox"></span></div>
+        <div class="day-title">The Good Shepherd</div>
+        <div class="day-refs">Jn 10:1-42</div>
+      </div>
+
+      
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">21</span><span class="checkbox"></span></div>
+        <div class="day-title">Cost to Follow &amp; 72</div>
+        <div class="day-refs">Lk 9:51-62; Mt 8:18-22; Lk 10:1-24</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">22</span><span class="checkbox"></span></div>
+        <div class="day-title">Good Samaritan</div>
+        <div class="day-refs">Lk 10:25-42</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">23</span><span class="checkbox"></span></div>
+        <div class="day-title">Teaching on Prayer</div>
+        <div class="day-refs">Lk 11:1-36</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">24</span><span class="checkbox"></span></div>
+        <div class="day-title">Woes &amp; Rich Fool</div>
+        <div class="day-refs">Lk 11:37-12:21</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">25</span><span class="checkbox"></span></div>
+        <div class="day-title">Do Not Worry</div>
+        <div class="day-refs">Lk 12:22-59</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">26</span><span class="checkbox"></span></div>
+        <div class="day-title">Repent or Perish</div>
+        <div class="day-refs">Lk 13:1-21</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">27</span><span class="checkbox"></span></div>
+        <div class="day-title">Narrow Door &amp; Banquet</div>
+        <div class="day-refs">Lk 13:22-35; 14:1-24</div>
+      </div>
+
+      
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">28</span><span class="checkbox"></span></div>
+        <div class="day-title">Lost Sheep, Coin, Son</div>
+        <div class="day-refs">Lk 14:25-35; 15:1-32</div>
+      </div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+    </div>
+  </section>
+
+  
+  <section class="month-section">
+    <div class="month-title">March 2027</div>
+    <div class="calendar-grid">
+      <div class="day-header">Sun</div>
+      <div class="day-header">Mon</div>
+      <div class="day-header">Tue</div>
+      <div class="day-header">Wed</div>
+      <div class="day-header">Thu</div>
+      <div class="day-header">Fri</div>
+      <div class="day-header">Sat</div>
+
+      
+      <div class="day-cell empty"></div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">1</span><span class="checkbox"></span></div>
+        <div class="day-title">Manager &amp; Lazarus</div>
+        <div class="day-refs">Lk 16:1-31</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">2</span><span class="checkbox"></span></div>
+        <div class="day-title">Faith &amp; Ten Lepers</div>
+        <div class="day-refs">Lk 17:1-19</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">3</span><span class="checkbox"></span></div>
+        <div class="day-title">Kingdom &amp; Prayer</div>
+        <div class="day-refs">Lk 17:20-18:14</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">4</span><span class="checkbox"></span></div>
+        <div class="day-title">Raising of Lazarus</div>
+        <div class="day-refs">Jn 11:1-44</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">5</span><span class="checkbox"></span></div>
+        <div class="day-title">Plot &amp; Ephraim</div>
+        <div class="day-refs">Jn 11:45-57</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">6</span><span class="checkbox"></span></div>
+        <div class="day-title">Divorce &amp; Children</div>
+        <div class="day-refs">Mt 19:1-15; Mk 10:1-16; Lk 18:15-17</div>
+      </div>
+
+      
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">7</span><span class="checkbox"></span></div>
+        <div class="day-title">Rich Young Ruler</div>
+        <div class="day-refs">Mt 19:16-30; Mk 10:17-31; Lk 18:18-30</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">8</span><span class="checkbox"></span></div>
+        <div class="day-title">Vineyard Workers</div>
+        <div class="day-refs">Mt 20:1-19; Mk 10:32-34; Lk 18:31-34</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">9</span><span class="checkbox"></span></div>
+        <div class="day-title">Servant Leadership</div>
+        <div class="day-refs">Mt 20:20-28; Mk 10:35-45</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">10</span><span class="checkbox"></span></div>
+        <div class="day-title">Blind Bartimaeus</div>
+        <div class="day-refs">Mt 20:29-34; Mk 10:46-52; Lk 18:35-43</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">11</span><span class="checkbox"></span></div>
+        <div class="day-title">Zacchaeus &amp; Minas</div>
+        <div class="day-refs">Lk 19:1-27</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">12</span><span class="checkbox"></span></div>
+        <div class="day-title">Bethany Anointing</div>
+        <div class="day-refs">Mt 26:6-13; Mk 14:3-9; Jn 12:1-11</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">13</span><span class="checkbox"></span></div>
+        <div class="day-title">Greeks Seek Jesus</div>
+        <div class="day-refs">Jn 12:20-50</div>
+      </div>
+
+      
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">14</span><span class="checkbox"></span></div>
+        <div class="day-title">Fig Tree &amp; Authority</div>
+        <div class="day-refs">Mt 21:18-27; Mk 11:12-33; Lk 20:1-8</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">15</span><span class="checkbox"></span></div>
+        <div class="day-title">Parables of Judgment</div>
+        <div class="day-refs">Mt 21:28-22:14; Mk 12:1-12; Lk 20:9-19</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">16</span><span class="checkbox"></span></div>
+        <div class="day-title">Taxes &amp; Great Command</div>
+        <div class="day-refs">Mt 22:15-46; Mk 12:13-37; Lk 20:20-44</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">17</span><span class="checkbox"></span></div>
+        <div class="day-title">Seven Woes &amp; Widow</div>
+        <div class="day-refs">Mt 23:1-39; Mk 12:38-44; Lk 20:45-21:4</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">18</span><span class="checkbox"></span></div>
+        <div class="day-title">Olivet Discourse I</div>
+        <div class="day-refs">Mt 24:1-44; Mk 13:1-37; Lk 21:5-38</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">19</span><span class="checkbox"></span></div>
+        <div class="day-title">Olivet Discourse II</div>
+        <div class="day-refs">Mt 24:45-25:46</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">20</span><span class="checkbox"></span></div>
+        <div class="day-title">Passover Preparation</div>
+        <div class="day-refs">Mt 26:1-5, 14-19; Mk 14:1-2, 10-16; Lk 22:1-13</div>
+      </div>
+
+      
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">21</span><span class="checkbox"></span></div>
+        <div class="day-title">Palm Sunday: Entry</div>
+        <div class="day-refs">Mt 21:1-11; Mk 11:1-11; Lk 19:28-44; Jn 12:12-19</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">22</span><span class="checkbox"></span></div>
+        <div class="day-title">Holy Monday: Cleansing</div>
+        <div class="day-refs">Mt 21:12-17; Mk 11:15-19; Lk 19:45-48</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">23</span><span class="checkbox"></span></div>
+        <div class="day-title">Holy Tuesday: Upper Room</div>
+        <div class="day-refs">Jn 13:1-38; Jn 14:1-16:33</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">24</span><span class="checkbox"></span></div>
+        <div class="day-title">Holy Wednesday: Prayer</div>
+        <div class="day-refs">Jn 17:1-26</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">25</span><span class="checkbox"></span></div>
+        <div class="day-title">Maundy Thursday: Supper</div>
+        <div class="day-refs">Mt 26:20-56; Mk 14:17-52; Lk 22:14-53; Jn 18:1-12</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">26</span><span class="checkbox"></span></div>
+        <div class="day-title">Good Friday: Crucifixion</div>
+        <div class="day-refs">Mt 26:57-27:56; Mk 14:53-15:41; Lk 22:54-23:49; Jn 18:13-19:37</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-num-row"><span class="day-num">27</span><span class="checkbox"></span></div>
+        <div class="day-title">Holy Saturday: Burial</div>
+        <div class="day-refs">Mt 27:57-66; Mk 15:42-47; Lk 23:50-56; Jn 19:38-42</div>
+      </div>
+
+      
+      <div class="day-cell climax">
+        <div class="day-num-row"><span class="day-num">28</span><span class="checkbox"></span></div>
+        <div class="day-title">Easter Sunday: Resurrection</div>
+        <div class="day-refs">Mt 28:1-20; Mk 16:1-20; Lk 24:1-53; Jn 20:1-21:25</div>
+      </div>
+      <div class="day-cell empty"><div class="day-num">29</div></div>
+      <div class="day-cell empty"><div class="day-num">30</div></div>
+      <div class="day-cell empty"><div class="day-num">31</div></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+      <div class="day-cell empty"></div>
+    </div>
+  </section>
+
+  <footer>
+    Made with IBM Bob
+  </footer>
+</div>
+</body>
+</html>
