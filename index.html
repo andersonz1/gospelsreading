@@ -273,27 +273,68 @@
     box-shadow: var(--shadow-sm);
   }
 
-  /* Week Card */
+  /* Week Card & Accordion */
   .week-card {
     background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     overflow: hidden;
     box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease;
   }
 
   .week-header {
     background: var(--card-header-bg);
-    padding: 10px 14px;
+    padding: 12px 14px;
     font-size: 13px;
     font-weight: 800;
     color: var(--text-primary);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid transparent;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .week-header:hover, .week-header:active {
+    background: var(--border);
+  }
+
+  .week-card.expanded .week-header {
+    border-bottom-color: var(--border);
+  }
+
+  .week-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .week-chevron {
+    font-size: 10px;
+    color: var(--text-secondary);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .week-card.expanded .week-chevron {
+    transform: rotate(0deg);
+  }
+
+  .week-card:not(.expanded) .week-chevron {
+    transform: rotate(-90deg);
+  }
+
+  .week-title-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .week-badge {
@@ -304,6 +345,47 @@
     padding: 2px 8px;
     border-radius: var(--radius-pill);
     white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .week-badge.all-done {
+    background: var(--success-light);
+    color: var(--success);
+    border: 1px solid rgba(22, 163, 74, 0.3);
+  }
+
+  .week-days-container {
+    display: none;
+  }
+
+  .week-card.expanded .week-days-container {
+    display: block;
+  }
+
+  /* List Sub-bar (Summary & Expand/Collapse Toggle) */
+  .list-subbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 0 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .btn-text-action {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 4px;
+  }
+  .btn-text-action:hover {
+    text-decoration: underline;
   }
 
   /* Day Row (Touch-Optimized) */
@@ -828,6 +910,38 @@ const STORAGE_KEY = "gospels_reading_plan_2027_state";
 let checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 let currentFilter = "all";
 
+// Find current in-progress week to expand by default
+function getActiveWeekNum() {
+  for (const w of readingPlan) {
+    for (const d of w.days) {
+      if (!checkedState[d.id]) {
+        return w.week;
+      }
+    }
+  }
+  return 1;
+}
+
+let expandedWeeks = {};
+const initialActiveWeek = getActiveWeekNum();
+expandedWeeks[initialActiveWeek] = true; // Automatically open only the current week
+
+function toggleWeek(weekNum) {
+  if (navigator.vibrate) navigator.vibrate(10);
+  expandedWeeks[weekNum] = !expandedWeeks[weekNum];
+  const card = document.getElementById(`week-card-${weekNum}`);
+  if (card) {
+    card.classList.toggle("expanded", !!expandedWeeks[weekNum]);
+  }
+}
+
+function toggleAllWeeks() {
+  const allExpanded = readingPlan.every(w => expandedWeeks[w.week]);
+  const newState = !allExpanded;
+  readingPlan.forEach(w => { expandedWeeks[w.week] = newState; });
+  renderList();
+}
+
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
   updateProgress();
@@ -860,6 +974,17 @@ function renderList() {
   const container = document.getElementById("listView");
   container.innerHTML = "";
 
+  const allExpanded = readingPlan.every(w => expandedWeeks[w.week]);
+
+  // Sub-bar with count and Expand/Collapse All button
+  const subBar = document.createElement("div");
+  subBar.className = "list-subbar";
+  subBar.innerHTML = `
+    <span>12 Weeks &bull; 85 Days</span>
+    <button class="btn-text-action" onclick="toggleAllWeeks()">${allExpanded ? "Collapse All" : "Expand All"}</button>
+  `;
+  container.appendChild(subBar);
+
   readingPlan.forEach(week => {
     const filteredDays = week.days.filter(d => {
       const isDone = !!checkedState[d.id];
@@ -870,16 +995,26 @@ function renderList() {
 
     if (filteredDays.length === 0) return;
 
-    const weekCard = document.createElement("div");
-    weekCard.className = "week-card";
-
+    const isExpanded = !!expandedWeeks[week.week];
     const doneCount = week.days.filter(d => checkedState[d.id]).length;
+    const isAllDone = doneCount === week.days.length;
+
+    const weekCard = document.createElement("div");
+    weekCard.className = `week-card ${isExpanded ? "expanded" : ""}`;
+    weekCard.id = `week-card-${week.week}`;
+
     weekCard.innerHTML = `
-      <div class="week-header">
-        <span>Week ${week.week}: ${week.weekTitle}</span>
-        <span class="week-badge">${doneCount}/${week.days.length} Done</span>
+      <div class="week-header" onclick="toggleWeek(${week.week})">
+        <div class="week-header-left">
+          <span class="week-chevron">▼</span>
+          <span class="week-title-text">Week ${week.week}: ${week.weekTitle}</span>
+        </div>
+        <span class="week-badge ${isAllDone ? 'all-done' : ''}">${isAllDone ? '✓ ' : ''}${doneCount}/${week.days.length} Done</span>
       </div>
+      <div class="week-days-container" id="week-days-${week.week}"></div>
     `;
+
+    const daysContainer = weekCard.querySelector(".week-days-container");
 
     filteredDays.forEach(d => {
       const isDone = !!checkedState[d.id];
@@ -903,7 +1038,7 @@ function renderList() {
           <a class="btn-read" href="${getReadUrl(d.query)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📖 Read</a>
         </div>
       `;
-      weekCard.appendChild(row);
+      daysContainer.appendChild(row);
     });
 
     container.appendChild(weekCard);
@@ -1004,9 +1139,13 @@ function jumpToNextPending() {
   for (const w of readingPlan) {
     for (const d of w.days) {
       if (!checkedState[d.id]) {
+        // Ensure this week is expanded
+        expandedWeeks[w.week] = true;
+        
         // Switch to list view and all/pending filter if needed
         if (currentFilter === "done") filterDays("all");
         switchView("list");
+        renderList();
         
         setTimeout(() => {
           const el = document.getElementById(`row-${d.id}`);
@@ -1017,7 +1156,7 @@ function jumpToNextPending() {
             el.style.backgroundColor = "var(--primary-light)";
             setTimeout(() => { el.style.backgroundColor = prevBg; }, 1200);
           }
-        }, 50);
+        }, 60);
         return;
       }
     }
