@@ -191,6 +191,8 @@
     align-items: center;
     gap: 4px;
     text-decoration: none;
+    white-space: nowrap;
+    min-height: 32px;
     transition: all 0.15s ease;
   }
   .btn-pill:hover, .btn-pill:active {
@@ -604,6 +606,8 @@
     font-weight: 800;
   }
 
+  .cal-wd { display: none; }
+
   .cal-time {
     font-size: 9px;
     font-weight: 700;
@@ -666,13 +670,22 @@
   @media (max-width: 600px) {
     .cal-header, .cal-day.empty { display: none; }
     .calendar-grid { grid-template-columns: 1fr; gap: 6px; }
-    .cal-day { min-height: auto; flex-direction: row; align-items: center; padding: 10px 12px; gap: 8px; }
-    .cal-day-top { margin-bottom: 0; min-width: 45px; flex-direction: column; align-items: flex-start; }
+    .cal-day { min-height: auto; flex-direction: row; align-items: center; padding: 10px 12px; gap: 10px; }
+    .cal-day-top { margin-bottom: 0; min-width: 56px; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .cal-wd { display: inline; font-size: 11px; font-weight: 600; color: var(--text-secondary); }
     .cal-day-body { flex: 1; }
     .cal-day-title { font-size: 12.5px; }
     .cal-day-refs { font-size: 11px; }
+    .cal-mini-link { font-size: 12px; padding: 8px 10px; white-space: nowrap; }
     .title-row { flex-direction: column; align-items: flex-start; }
-    .header-actions { width: 100%; justify-content: flex-start; margin-top: 4px; }
+    .header-actions { width: 100%; justify-content: flex-start; margin-top: 4px; flex-wrap: wrap; }
+    h1 { white-space: normal; }
+    .controls-bar { flex-wrap: wrap; justify-content: center; }
+    .btn-segment { padding: 6px 9px; }
+    .week-title-text { white-space: normal; }
+    .day-row { gap: 8px; padding: 12px; }
+    .btn-read { padding: 8px 10px; }
+    .fab-jump { padding: 10px 14px; font-size: 12.5px; }
   }
 </style>
 </head>
@@ -1160,7 +1173,7 @@ function renderCalendar() {
         gridHtml += `
           <div class="cal-day ${isDone ? "completed" : ""} ${isClimax ? "climax" : ""}">
             <div class="cal-day-top">
-              <span class="cal-day-num">${d}</span>
+              <span class="cal-day-num">${d}<span class="cal-wd"> ${weekdayFmt.format(new Date(2027, m.monthIndex, d))}</span></span>
               <span class="cal-time">${dayData.time}</span>
               <input type="checkbox" class="custom-checkbox" ${isDone ? "checked" : ""} onchange="toggleDay('${dayData.id}')">
             </div>
