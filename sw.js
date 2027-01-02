@@ -1,7 +1,8 @@
-const CACHE_NAME = "gospels-2027-v1";
+const CACHE_NAME = "gospels-2027-v2";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
+  "./i18n.js",
   "./manifest.json",
   "./icons/icon.svg"
 ];

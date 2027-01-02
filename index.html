@@ -197,6 +197,9 @@
     background: var(--card-header-bg);
     color: var(--text-primary);
   }
+  select.btn-pill {
+    font-family: inherit;
+  }
 
   /* Progress Tracker */
   .progress-section {
@@ -678,8 +681,8 @@
 <div class="container">
   <!-- PWA Install Banner -->
   <div class="install-banner" id="pwaBanner">
-    <div style="font-size: 13px;">📲 Install <strong>Gospels 2027</strong> on your device for offline reading.</div>
-    <button class="install-btn" id="pwaInstallBtn">Install App</button>
+    <div style="font-size: 13px;" data-i18n-html="installText">📲 Install <strong>Gospels 2027</strong> on your device for offline reading.</div>
+    <button class="install-btn" id="pwaInstallBtn" data-i18n="installBtn">Install App</button>
   </div>
 
   <!-- Header -->
@@ -688,14 +691,15 @@
       <div class="brand">
         <img src="./icons/icon.svg" alt="App Icon" class="app-icon">
         <div>
-          <h1>Gospels 2027 Reading Plan</h1>
-          <div class="subtitle">Chronological &amp; Synoptic &bull; Jan 3 &ndash; Mar 28, 2027</div>
+          <h1 data-i18n="heading">Gospels 2027 Reading Plan</h1>
+          <div class="subtitle" data-i18n="subtitle">Chronological &amp; Synoptic &bull; Jan 3 &ndash; Mar 28, 2027</div>
         </div>
       </div>
       <div class="header-actions">
-        <a class="btn-pill" href="./gospels_printable_plan_2027.html">📄 Printable Table</a>
-        <a class="btn-pill" href="./gospels_printable_calendar_2027.html">📅 Printable Calendar</a>
-        <button class="btn-pill" id="resetBtn" title="Reset progress">↺ Reset</button>
+        <select class="btn-pill" id="langSelect" aria-label="Language" data-i18n-aria="language"></select>
+        <a class="btn-pill" href="./gospels_printable_plan_2027.html" data-i18n="printTable">📄 Printable Table</a>
+        <a class="btn-pill" href="./gospels_printable_calendar_2027.html" data-i18n="printCalendar">📅 Printable Calendar</a>
+        <button class="btn-pill" id="resetBtn" title="Reset progress" data-i18n="reset" data-i18n-title="resetTitle">↺ Reset</button>
       </div>
     </div>
 
@@ -703,7 +707,7 @@
     <div class="progress-section">
       <div class="progress-header">
         <span id="progressText">0 of 85 days completed (0%)</span>
-        <span id="streakText">Easter 2027 Goal</span>
+        <span id="streakText" data-i18n="goal">Easter 2027 Goal</span>
       </div>
       <div class="progress-track">
         <div class="progress-bar" id="progressBar"></div>
@@ -714,14 +718,14 @@
   <!-- Controls Bar -->
   <div class="controls-bar">
     <div class="segmented-control">
-      <button class="btn-segment active" id="viewListBtn" onclick="switchView('list')">📋 List</button>
-      <button class="btn-segment" id="viewCalBtn" onclick="switchView('calendar')">📅 Calendar</button>
+      <button class="btn-segment active" id="viewListBtn" onclick="switchView('list')" data-i18n="list">📋 List</button>
+      <button class="btn-segment" id="viewCalBtn" onclick="switchView('calendar')" data-i18n="calendar">📅 Calendar</button>
     </div>
 
     <div class="segmented-control">
-      <button class="btn-segment active" id="filterAll" onclick="filterDays('all')">All</button>
-      <button class="btn-segment" id="filterPending" onclick="filterDays('pending')">Pending</button>
-      <button class="btn-segment" id="filterDone" onclick="filterDays('done')">Done</button>
+      <button class="btn-segment active" id="filterAll" onclick="filterDays('all')" data-i18n="all">All</button>
+      <button class="btn-segment" id="filterPending" onclick="filterDays('pending')" data-i18n="pending">Pending</button>
+      <button class="btn-segment" id="filterDone" onclick="filterDays('done')" data-i18n="done">Done</button>
     </div>
   </div>
 
@@ -731,8 +735,9 @@
 </div>
 
 <!-- Jump to Next Unchecked Day FAB -->
-<button class="fab-jump" id="fabJumpBtn" onclick="jumpToNextPending()">⚡ Next Reading</button>
+<button class="fab-jump" id="fabJumpBtn" onclick="jumpToNextPending()" data-i18n="next">⚡ Next Reading</button>
 
+<script src="./i18n.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -907,8 +912,68 @@ const readingPlan = [
 ];
 
 const STORAGE_KEY = "gospels_reading_plan_2027_state";
+const LANG_KEY = "gospels_reading_plan_2027_lang";
 let checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 let currentFilter = "all";
+
+// Language: English is the default; the chosen language is remembered.
+let currentLang = localStorage.getItem(LANG_KEY);
+if (!I18N[currentLang]) currentLang = "en";
+
+function t(key, vars = {}) {
+  const template = I18N[currentLang].ui[key] ?? I18N.en.ui[key];
+  return template.replace(/\{(\w+)\}/g, (_, name) => vars[name]);
+}
+
+function dayTitle(d) {
+  return (I18N[currentLang].titles || {})[d.id] || d.title;
+}
+
+function weekTitle(w) {
+  return (I18N[currentLang].weekTitles || {})[w.week] || w.weekTitle;
+}
+
+function localizeRefs(refs) {
+  const books = I18N[currentLang].books;
+  return refs.replace(/\b(Matt|Mark|Luke|John)\b/g, name => books[name]);
+}
+
+function formatDay(d) {
+  const date = new Date(`${d.id}T12:00:00`);
+  const locale = I18N[currentLang].locale;
+  const dayMonth = new Intl.DateTimeFormat(locale, { month: "short", day: "2-digit" }).format(date);
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "short" }).format(date);
+  return `${dayMonth} (${weekday})`;
+}
+
+function applyStaticText() {
+  document.documentElement.lang = currentLang;
+  document.title = t("pageTitle");
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+}
+
+function setLanguage(lang) {
+  if (!I18N[lang]) return;
+  currentLang = lang;
+  localStorage.setItem(LANG_KEY, lang);
+  applyStaticText();
+  updateProgress();
+  renderList();
+  renderCalendar();
+}
+
+const langSelect = document.getElementById("langSelect");
+Object.keys(I18N).forEach(code => {
+  const option = document.createElement("option");
+  option.value = code;
+  option.textContent = I18N[code].label;
+  langSelect.appendChild(option);
+});
+langSelect.value = currentLang;
+langSelect.addEventListener("change", () => setLanguage(langSelect.value));
 
 // Find current in-progress week to expand by default
 function getActiveWeekNum() {
@@ -963,11 +1028,11 @@ function updateProgress() {
   const percent = Math.round((completed / totalDays) * 100);
 
   document.getElementById("progressBar").style.width = percent + "%";
-  document.getElementById("progressText").textContent = `${completed} of ${totalDays} completed (${percent}%)`;
+  document.getElementById("progressText").textContent = t("progress", { completed, total: totalDays, percent });
 }
 
 function getReadUrl(query) {
-  return `https://www.biblegateway.com/passage/?search=${query}&version=NIV`;
+  return `https://www.biblegateway.com/passage/?search=${query}&version=${I18N[currentLang].bibleVersion}`;
 }
 
 function renderList() {
@@ -980,8 +1045,8 @@ function renderList() {
   const subBar = document.createElement("div");
   subBar.className = "list-subbar";
   subBar.innerHTML = `
-    <span>12 Weeks &bull; 85 Days</span>
-    <button class="btn-text-action" onclick="toggleAllWeeks()">${allExpanded ? "Collapse All" : "Expand All"}</button>
+    <span>${t("summary", { weeks: 12, days: 85 })}</span>
+    <button class="btn-text-action" onclick="toggleAllWeeks()">${allExpanded ? t("collapseAll") : t("expandAll")}</button>
   `;
   container.appendChild(subBar);
 
@@ -1007,9 +1072,9 @@ function renderList() {
       <div class="week-header" onclick="toggleWeek(${week.week})">
         <div class="week-header-left">
           <span class="week-chevron">▼</span>
-          <span class="week-title-text">Week ${week.week}: ${week.weekTitle}</span>
+          <span class="week-title-text">${t("weekTitle", { n: week.week, title: weekTitle(week) })}</span>
         </div>
-        <span class="week-badge ${isAllDone ? 'all-done' : ''}">${isAllDone ? '✓ ' : ''}${doneCount}/${week.days.length} Done</span>
+        <span class="week-badge ${isAllDone ? 'all-done' : ''}">${isAllDone ? '✓ ' : ''}${t("weekDone", { done: doneCount, total: week.days.length })}</span>
       </div>
       <div class="week-days-container" id="week-days-${week.week}"></div>
     `;
@@ -1028,14 +1093,14 @@ function renderList() {
         </div>
         <div class="day-info" onclick="toggleDay('${d.id}')">
           <div class="day-meta-row">
-            <span class="date-badge">${d.date} (${d.day})</span>
+            <span class="date-badge">${formatDay(d)}</span>
             <span class="time-badge">⏱️ ${d.time}</span>
           </div>
-          <div class="day-title">${d.title}</div>
-          <div class="day-refs">${d.refs}</div>
+          <div class="day-title">${dayTitle(d)}</div>
+          <div class="day-refs">${localizeRefs(d.refs)}</div>
         </div>
         <div class="actions-cell">
-          <a class="btn-read" href="${getReadUrl(d.query)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📖 Read</a>
+          <a class="btn-read" href="${getReadUrl(d.query)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${t("read")}</a>
         </div>
       `;
       daysContainer.appendChild(row);
@@ -1050,25 +1115,27 @@ function renderCalendar() {
   calContainer.innerHTML = "";
 
   const months = [
-    { name: "January 2027", startPad: 5, totalDays: 31, monthKey: "January" },
-    { name: "February 2027", startPad: 1, totalDays: 28, monthKey: "February" },
-    { name: "March 2027", startPad: 1, totalDays: 31, monthKey: "March" }
+    { monthIndex: 0, startPad: 5, totalDays: 31, monthKey: "January" },
+    { monthIndex: 1, startPad: 1, totalDays: 28, monthKey: "February" },
+    { monthIndex: 2, startPad: 1, totalDays: 31, monthKey: "March" }
   ];
+
+  const locale = I18N[currentLang].locale;
+  const weekdayFmt = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  const monthFmt = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
+  // Jan 3, 2027 is a Sunday
+  const weekdayHeaders = [0, 1, 2, 3, 4, 5, 6]
+    .map(i => `<div class="cal-header">${weekdayFmt.format(new Date(2027, 0, 3 + i))}</div>`)
+    .join("");
 
   months.forEach(m => {
     const monthCard = document.createElement("div");
     monthCard.className = "month-card";
 
     let gridHtml = `
-      <div class="month-name">${m.name}</div>
+      <div class="month-name">${monthFmt.format(new Date(2027, m.monthIndex, 1))}</div>
       <div class="calendar-grid">
-        <div class="cal-header">Sun</div>
-        <div class="cal-header">Mon</div>
-        <div class="cal-header">Tue</div>
-        <div class="cal-header">Wed</div>
-        <div class="cal-header">Thu</div>
-        <div class="cal-header">Fri</div>
-        <div class="cal-header">Sat</div>
+        ${weekdayHeaders}
     `;
 
     for (let i = 0; i < m.startPad; i++) {
@@ -1098,10 +1165,10 @@ function renderCalendar() {
               <input type="checkbox" class="custom-checkbox" ${isDone ? "checked" : ""} onchange="toggleDay('${dayData.id}')">
             </div>
             <div class="cal-day-body">
-              <div class="cal-day-title">${dayData.title}</div>
-              <div class="cal-day-refs">${dayData.refs}</div>
+              <div class="cal-day-title">${dayTitle(dayData)}</div>
+              <div class="cal-day-refs">${localizeRefs(dayData.refs)}</div>
             </div>
-            <a class="cal-mini-link" href="${getReadUrl(dayData.query)}" target="_blank" rel="noopener">📖 Read</a>
+            <a class="cal-mini-link" href="${getReadUrl(dayData.query)}" target="_blank" rel="noopener">${t("read")}</a>
           </div>
         `;
       } else {
@@ -1161,11 +1228,11 @@ function jumpToNextPending() {
       }
     }
   }
-  alert("🎉 Congratulations! You have completed all 85 days of the reading plan!");
+  alert(t("congrats", { total: 85 }));
 }
 
 document.getElementById("resetBtn").addEventListener("click", () => {
-  if (confirm("Reset all checkmarks? This will clear your saved reading progress.")) {
+  if (confirm(t("resetConfirm"))) {
     checkedState = {};
     saveState();
     renderList();
@@ -1174,6 +1241,7 @@ document.getElementById("resetBtn").addEventListener("click", () => {
 });
 
 // Initial Render
+applyStaticText();
 updateProgress();
 renderList();
 renderCalendar();
