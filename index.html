@@ -681,7 +681,11 @@
     .header-actions { width: 100%; justify-content: flex-start; margin-top: 4px; flex-wrap: wrap; }
     h1 { white-space: normal; }
     .controls-bar { flex-wrap: wrap; justify-content: center; }
-    .btn-segment { padding: 6px 9px; }
+    .controls-bar .segmented-control { flex: 1 1 auto; }
+    .btn-segment { flex: 1 1 auto; text-align: center; padding: 8px clamp(4px, 1.8vw, 9px); font-size: clamp(11px, 3.2vw, 12px); }
+    .week-header { flex-wrap: wrap; }
+    .week-header-left { flex: 1 1 180px; }
+    .week-badge { margin-left: auto; font-size: clamp(10px, 2.9vw, 11px); }
     .week-title-text { white-space: normal; }
     .day-row { gap: 8px; padding: 12px; }
     .btn-read { padding: 8px 10px; }
